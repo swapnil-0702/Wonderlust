@@ -94,6 +94,18 @@
       });
     });
 
+    // "Book now" Button on Listing Cards
+    document.querySelectorAll('.btn-book-now').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const bookUrl = btn.getAttribute('data-book-url');
+        if (bookUrl) {
+          window.location.href = bookUrl;
+        }
+      });
+    });
+
     // 3-Section Search Bar Popovers — Guest (Who) only
     // NOTE: Date (When) popover is fully handled by /js/navbar.js
     const segmentWho = document.getElementById('searchSegmentWho');

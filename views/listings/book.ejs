@@ -1,0 +1,106 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="booking-page">
+  <div class="row g-4 mt-2">
+    <!-- Left Column: Property Summary -->
+    <div class="col-lg-5">
+      <div class="booking-property-card">
+        <div class="booking-property-img-wrapper">
+          <img src="<%= listing.image.url %>" alt="<%= listing.title %>" class="booking-property-img">
+        </div>
+        <div class="booking-property-info">
+          <h2 class="booking-property-title"><%= listing.title %></h2>
+          <p class="booking-property-location">
+            <i class="fa-solid fa-location-dot"></i>
+            <%= listing.location %>, <%= listing.country %>
+          </p>
+          <p class="booking-property-host">
+            <i class="fa-solid fa-user"></i>
+            Hosted by <strong><%= listing.owner.username %></strong>
+          </p>
+          <div class="booking-property-price-badge">
+            <span class="booking-price-amount">&#8377; <%= listing.price.toLocaleString("en-IN") %></span>
+            <span class="booking-price-period">/ night</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Booking Form -->
+    <div class="col-lg-7">
+      <div class="booking-form-card">
+        <h3 class="booking-form-heading">Plan your stay</h3>
+
+        <!-- Date Selection -->
+        <div class="booking-dates-row">
+          <div class="booking-date-field">
+            <label for="checkin-date" class="booking-field-label">Check-in</label>
+            <input type="date" id="checkin-date" class="booking-date-input" required>
+          </div>
+          <div class="booking-date-separator">
+            <i class="fa-solid fa-arrow-right"></i>
+          </div>
+          <div class="booking-date-field">
+            <label for="checkout-date" class="booking-field-label">Check-out</label>
+            <input type="date" id="checkout-date" class="booking-date-input" required>
+          </div>
+        </div>
+        <p id="date-error" class="booking-error-msg" style="display:none;"></p>
+
+        <!-- Guest Count -->
+        <div class="booking-guests-row">
+          <label class="booking-field-label">Guests</label>
+          <div class="booking-guest-counter">
+            <button type="button" class="booking-counter-btn" id="guest-minus" disabled>
+              <i class="fa-solid fa-minus"></i>
+            </button>
+            <span class="booking-counter-value" id="guest-count">1</span>
+            <button type="button" class="booking-counter-btn" id="guest-plus">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Price Breakdown -->
+        <div id="price-breakdown" class="booking-price-breakdown" style="display:none;">
+          <h4 class="booking-breakdown-heading">Price details</h4>
+          <div class="booking-breakdown-row">
+            <span>&#8377; <span id="bd-nightly-price"></span> &times; <span id="bd-num-nights"></span> night<span id="bd-nights-plural">s</span></span>
+            <span>&#8377; <span id="bd-subtotal"></span></span>
+          </div>
+          <div class="booking-breakdown-row booking-breakdown-fee">
+            <span>Service fee</span>
+            <span>&#8377; <span id="bd-service-fee"></span></span>
+          </div>
+          <div class="booking-breakdown-total">
+            <span>Total</span>
+            <span>&#8377; <span id="bd-total"></span></span>
+          </div>
+        </div>
+
+        <!-- Proceed Button -->
+        <button type="button" id="proceed-btn" class="booking-proceed-btn" disabled>
+          <span class="booking-proceed-text">Continue to Booking</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+        <!-- Coming Soon Notice -->
+        <p id="proceed-notice" class="booking-proceed-notice" style="display:none;">
+          <i class="fa-solid fa-circle-info"></i>
+          Payment integration coming soon. Your booking details have been noted!
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <a href="/listings/<%= listing._id %>" class="booking-back-link">
+    <i class="fa-solid fa-chevron-left"></i> Back to listing
+  </a>
+</div>
+
+<script>
+  // Pass server-side listing price to client JS (trusted source)
+  window.bookingListingPrice = <%= listing.price %>;
+</script>
+
+<script src="/js/booking.js"></script>

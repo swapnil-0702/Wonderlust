@@ -23,6 +23,7 @@ const User = require("./models/user.js");
 const listingsRouter = require("./routes/listing.js");
 const reviewsRouter = require("./routes/review.js");
 const userRouter = require("./routes/user.js");
+const bookingsRouter = require("./routes/booking.js");
 
 const dburl = process.env.MONGO_URL;
 const secret = process.env.SECRET;
@@ -105,6 +106,7 @@ app.get("/", (req, res) => {
 app.use("/listings", listingsRouter);
 app.use("/listings/:id/reviews", reviewsRouter);
 app.use("/", userRouter);
+app.use("/bookings", bookingsRouter);
 
 app.use((req, res, next) => {
   next(new ExpressError(404, "Page Not Found"));
